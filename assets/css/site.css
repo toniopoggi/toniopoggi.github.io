@@ -248,16 +248,8 @@ summary {
 }
 
 .brand-mark {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  place-items: center;
+  flex: none;
   border-radius: 50%;
-  color: var(--paper);
-  background: var(--ink);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: -0.04em;
 }
 
 .brand-name {
@@ -1596,11 +1588,6 @@ summary {
   display: grid;
   grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(170px, 0.55fr));
   gap: 50px;
-}
-
-.footer-brand .brand-mark {
-  color: var(--selection-ink);
-  background: var(--signal);
 }
 
 .footer-brand + p,
