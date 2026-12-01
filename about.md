@@ -36,3 +36,10 @@ description: About Antonio Poggi, COO at Visokio, and his work across Omniscope,
     </aside>
   </div>
 </section>
+
+<section class="section" aria-labelledby="visokio-teammates">
+  <div class="shell">
+    <h2 id="visokio-teammates">Visokio teammates</h2>
+    <p><a href="https://mustafahafeez.com/">Mustafa</a> and <a href="https://steve-spencer.com/">Steve</a></p>
+  </div>
+</section>
