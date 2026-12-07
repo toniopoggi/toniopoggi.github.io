@@ -22,8 +22,26 @@ image: /assets/images/x-2025-benzene-peak-42-54.jpg
   <div class="shell">
     <div class="section-heading">
       <p class="eyebrow">Public evidence · 2018–2026</p>
-      <h2 id="public-evidence-title">Taranto air-quality timeline</h2>
+      <h2 id="public-evidence-title">Taranto’s air-quality record</h2>
     </div>
+    <p class="lead">What changed in the air as the former Ilva steelworks shut down parts of its production? This new story puts documented operating dates alongside ARPA Puglia measurements from four stations. It follows benzene after the January 2026 coke oven stoppages and particulate matter around the October production halt.</p>
+    <div class="work-grid">
+      <a class="work-card" href="{{ '/air-quality/ilva-shutdowns-taranto/' | relative_url }}" hreflang="en">
+        <span class="tag">New story · English</span>
+        <div>
+          <h3>Ex Ilva: what changed in the air after the shutdowns?</h3>
+          <p>Follow the events and compare monthly benzene, PM10 and PM2.5 at four monitoring stations. Read in English ↗</p>
+        </div>
+      </a>
+      <a class="work-card" href="{{ '/it/scritti/ilva-fermate-qualita-aria/' | relative_url }}" lang="it" hreflang="it">
+        <span class="tag">Nuovo articolo · Italiano</span>
+        <div>
+          <h3>Ex Ilva, cosa cambia nell’aria dopo le fermate?</h3>
+          <p>La cronologia degli impianti e le misure mensili di benzene, PM10 e PM2.5 in quattro centraline. Leggi in italiano ↗</p>
+        </div>
+      </a>
+    </div>
+    <h3>Archive of public posts</h3>
     <p class="lead">Browse 168 public posts with pollution alerts, graphs and links to the original sources, from 2018 to 2026. Choose an English or Italian introduction; posts keep their original wording.</p>
     <div class="work-grid">
       <a class="work-card" href="{{ '/air-quality/timeline-airquality-taranto/' | relative_url }}" hreflang="en">
