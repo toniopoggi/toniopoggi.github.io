@@ -89,6 +89,8 @@
 .ilva-timeline .chart-table table { min-width: 26rem; font-variant-numeric: tabular-nums; }
 .ilva-timeline .chart-table th, .ilva-timeline .chart-table td { min-width: auto; padding: .35rem .44rem; }
 .ilva-timeline .chart-table td:nth-child(4) { font-weight: inherit; }
+.ilva-timeline #confronto-annuale table { min-width: 42rem; }
+.ilva-timeline #confronto-annuale td { white-space: nowrap; }
 .ilva-timeline .chart-scale { font-size: .82rem; color: var(--muted); font-weight: 675; }
 .ilva-timeline .line-plot { display: block; width: 100%; height: auto; }
 .ilva-timeline .line-plot text { font: 15px ui-sans-serif, system-ui, sans-serif; fill: var(--muted); }
