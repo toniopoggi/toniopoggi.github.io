@@ -1,6 +1,7 @@
 /* Story component. Navigation, typography and theme come from site.css. */
+.page-intro.ilva-intro { padding-block: clamp(2rem, 4vw, 3.8rem) clamp(1.25rem, 3vw, 2.4rem); }
 .ilva-intro h1 { max-width: 22ch; text-wrap: balance; }
-.ilva-intro .lead { max-width: 52rem; margin-top: 1.5rem; }
+.ilva-intro .lead { max-width: 52rem; margin-top: 1rem; font-size: clamp(1rem, 1.65vw, 1.32rem); line-height: 1.45; }
 .ilva-language { margin-block: 1rem 0; color: var(--accent); }
 .ilva-context { color: var(--muted); font-size: .85rem; margin-block: 1.3rem 0; }
 .ilva-timeline { --historical: #635c82; --warm: #883b2a; --nav-offset: 6rem; }
