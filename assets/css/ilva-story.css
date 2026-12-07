@@ -28,6 +28,8 @@
 .ilva-timeline .toolbar a, .ilva-timeline .jumps a { display: inline-flex; align-items: center; min-height: 1.75rem; }
 .ilva-timeline .current { font: 700 .85rem/1.4 ui-monospace, monospace; color: var(--muted); }
 .ilva-timeline .section { padding-block: clamp(2.2rem, 5vw, 4.2rem); }
+.ilva-timeline .article-summary { padding-block: 1.65rem 2rem; }
+.ilva-timeline .article-summary h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin-block-end: .7rem; }
 .ilva-timeline .references { color: var(--muted); font-size: .83rem; line-height: 1.5; margin-block: .5rem .85rem; }
 .ilva-timeline .reading > p { margin-block-end: .7rem; }
 .ilva-timeline .jumps { margin: .8rem 0 1.25rem; }
