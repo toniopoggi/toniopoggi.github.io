@@ -33,6 +33,29 @@
 .ilva-timeline .jumps { margin: .8rem 0 1.25rem; }
 .ilva-timeline .story { position: relative; margin-block-start: 2rem; }
 .ilva-timeline .story::before { content: ""; position: absolute; inset-block: 0; left: 40%; width: 1px; background: var(--line); }
+.ilva-timeline .story-controls[hidden], .ilva-timeline .story-steps[hidden] { display: none; }
+.ilva-timeline .story[data-scrolly] { display: grid; }
+.ilva-timeline .story[data-scrolly]::before { display: none; }
+.ilva-timeline .story[data-scrolly] .story-stage, .ilva-timeline .story[data-scrolly] .story-steps { grid-area: 1 / 1; }
+.ilva-timeline .story[data-scrolly] .story-steps { padding-block-end: var(--story-viewport); pointer-events: none; }
+.ilva-timeline .story[data-scrolly] .story-step { height: var(--story-step-size); }
+.ilva-timeline .story[data-scrolly] .story-stage {
+  position: sticky;
+  top: var(--story-top);
+  align-self: start;
+  z-index: 1;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: .75rem;
+  height: var(--story-viewport);
+  background: var(--paper);
+  overflow-anchor: none;
+}
+.ilva-timeline .story-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .65rem; font-size: .85rem; }
+.ilva-timeline .story-controls button { border: 1px solid var(--line); border-radius: .25rem; padding: .3rem .6rem; color: var(--ink); background: var(--white); font: inherit; cursor: pointer; }
+.ilva-timeline .story-controls button:disabled { opacity: .48; cursor: default; }
+.ilva-timeline .story-controls a { margin-inline-start: auto; }
+.ilva-timeline .story-position { min-width: 4ch; color: var(--muted); font-variant-numeric: tabular-nums; }
 .ilva-timeline .chapter {
   position: relative;
   display: grid;
@@ -46,8 +69,14 @@
 .ilva-timeline .chapter::before { content: ""; position: absolute; inset-inline-start: 40%; top: .85rem; width: .68rem; height: .68rem; transform: translateX(-50%); border-radius: 50%; background: var(--white); border: 2px solid var(--muted); }
 .ilva-timeline .chapter[data-active]::before { background: var(--warm); border-color: var(--warm); }
 .ilva-timeline .industry { grid-area: industry; padding-inline-end: clamp(1.15rem, 2.9vw, 2.8rem); }
-.ilva-timeline .industry > .references + p { margin-block-start: 1rem; }
+.ilva-timeline .industry-content > .references + p { margin-block-start: 1rem; }
 .ilva-timeline .air { grid-area: air; margin-inline-start: clamp(1.15rem, 2.9vw, 2.8rem); padding: clamp(.85rem, 2vw, 1.35rem); background: var(--white); border: 1px solid var(--line); border-radius: .5rem; min-width: 0; }
+.ilva-timeline .story[data-scrolly] .chapter { grid-row: 2; gap: 1rem; align-items: stretch; min-height: 0; padding: 0; }
+.ilva-timeline .story[data-scrolly] .chapter:not([data-active]), .ilva-timeline .story[data-scrolly] .chapter::before { display: none; }
+.ilva-timeline .story[data-scrolly] .industry, .ilva-timeline .story[data-scrolly] .air { min-height: 0; padding: clamp(.85rem, 1.6vw, 1.45rem); margin: 0; overflow: auto; border: 1px solid var(--line); border-radius: .5rem; background: var(--white); }
+.ilva-timeline .story[data-scrolly] .chapter[data-active] .industry-content, .ilva-timeline .story[data-scrolly] .chapter[data-active] .air-content { animation: ilva-story-enter .24s ease-out both; }
+.ilva-timeline .story[data-scrolly] .line-plot { max-height: 35vh; }
+@keyframes ilva-story-enter { from { opacity: .25; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 .ilva-timeline .air h4 { color: var(--accent); font-size: .91rem; }
 .ilva-timeline .air-context { margin-block-start: .45rem; font-size: .95rem; }
 .ilva-timeline .chart-note, .ilva-timeline .chart-details { font-size: .84rem; }
@@ -62,6 +91,7 @@
 .ilva-timeline .line-plot text { font: 15px ui-sans-serif, system-ui, sans-serif; fill: var(--muted); }
 .ilva-timeline .line-plot .plot-unit { font-weight: 650; }
 .ilva-timeline .line-plot .plot-event-label { fill: var(--warm); font-weight: 700; }
+.ilva-timeline .line-plot .plot-dust { fill: var(--warm); font-weight: 750; }
 .ilva-timeline .plot-grid { fill: none; stroke: var(--line); stroke-width: 1; }
 .ilva-timeline .plot-event { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
 .ilva-timeline .plot-event.active-event { stroke: var(--warm); stroke-width: 2.4; }
