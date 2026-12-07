@@ -1,0 +1,13 @@
+{%- assign story = include.story -%}
+{%- capture story_search -%}{{ story.title }} {{ story.description }} {{ story.eyebrow }} {{ story.directory_keywords }}{% if story.lang == 'it' %} italiano italian{% endif %}{%- endcapture -%}
+<li data-directory-item data-directory-filter="{{ story.directory_group | escape }}" data-search="{{ story_search | downcase | strip_newlines | escape }}">
+  <a class="directory-entry" href="{{ story.url | relative_url }}" lang="{{ story.lang | escape }}" hreflang="{{ story.lang | escape }}">
+    <span class="directory-entry-number" aria-hidden="true">{{ story.lang | upcase }}</span>
+    <span class="directory-entry-copy">
+      <span class="directory-entry-meta">{{ story.eyebrow | escape }}</span>
+      <strong>{{ story.title | escape }}</strong>
+      <span>{{ story.description | escape }}</span>
+    </span>
+    <span class="directory-entry-arrow" aria-hidden="true">↗</span>
+  </a>
+</li>

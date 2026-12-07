@@ -1,0 +1,27 @@
+---
+layout: default
+section: air-quality
+---
+<article id="contenuto">
+  <header class="page-intro ilva-intro">
+    <div class="shell">
+      <p class="eyebrow">{{ page.eyebrow | escape }}</p>
+      <h1>{{ page.title | escape }}</h1>
+      <p class="ilva-language"><a href="{{ page.alternate_url | relative_url }}" lang="{{ page.alternate_lang | escape }}" hreflang="{{ page.alternate_lang | escape }}">{{ page.alternate_label | escape }} ↗</a></p>
+      <p class="lead">{{ page.intro | escape }}</p>
+      <p class="ilva-context">
+        {{ page.date_range | escape }} ·
+        {% if page.lang == 'it' %}
+        Cronologia aggiornata al <time datetime="{{ page.updated_on | escape }}">{{ page.updated_label | escape }}</time> · Misure confrontate fino al {{ page.measurement_cutoff | escape }}
+        {% else %}
+        Timeline updated on <time datetime="{{ page.updated_on | escape }}">{{ page.updated_label | escape }}</time> · Measurements compared through {{ page.measurement_cutoff | escape }}
+        {% endif %}
+      </p>
+    </div>
+  </header>
+
+  <div class="ilva-timeline">
+    {{ content }}
+  </div>
+  <p class="shell ilva-archive-link"><a href="{{ page.archive_url | relative_url }}">{{ page.archive_label | escape }} ↗</a></p>
+</article>

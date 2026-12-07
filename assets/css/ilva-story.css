@@ -1,0 +1,147 @@
+/* Story component. Navigation, typography and theme come from site.css. */
+.ilva-intro h1 { max-width: 22ch; text-wrap: balance; }
+.ilva-intro .lead { max-width: 52rem; margin-top: 1.5rem; }
+.ilva-language { margin-block: 1rem 0; color: var(--accent); }
+.ilva-context { color: var(--muted); font-size: .85rem; margin-block: 1.3rem 0; }
+.ilva-timeline { --historical: #635c82; --warm: #883b2a; --nav-offset: 6rem; }
+.ilva-timeline section[id], .ilva-timeline .event { scroll-margin-block-start: var(--nav-offset); }
+.ilva-timeline .section { border-bottom: 0; }
+.ilva-archive-link { margin-block: 0 2rem; }
+:root[data-theme="dark"] .ilva-timeline { --historical: #c9bfea; --warm: #f49a79; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ilva-timeline { --historical: #c9bfea; --warm: #f49a79; }
+}
+.ilva-timeline a { color: var(--accent); text-underline-offset: .22em; overflow-wrap: anywhere; }
+.ilva-timeline a:hover { text-decoration-thickness: 2px; }
+.ilva-timeline :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.ilva-timeline h1, .ilva-timeline h2, .ilva-timeline h3, .ilva-timeline h4, .ilva-timeline h5, .ilva-timeline p { margin: 0; }
+.ilva-timeline p + p { margin-block-start: .85rem; }
+.ilva-timeline p + h3 { margin-block-start: 1.4rem; }
+.ilva-timeline h1, .ilva-timeline h2, .ilva-timeline h3 { line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.ilva-timeline h2 { font-size: clamp(1.7rem, 3.8vw, 2.8rem); margin-block-end: 1rem; }
+.ilva-timeline h3 { font-size: clamp(1.35rem, 2.5vw, 2.15rem); margin-block-end: .8rem; }
+.ilva-timeline .wrap { width: min(76rem, calc(100% - 3rem)); margin-inline: auto; }
+.ilva-timeline .reading { max-width: 51rem; }
+.ilva-timeline .toolbar { position: sticky; top: 0; z-index: 5; border-block-end: 1px solid var(--line); background: var(--paper); }
+.ilva-timeline .toolbar .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1.3rem; padding-block: .62rem; }
+.ilva-timeline .toolbar nav, .ilva-timeline .jumps { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .88rem; }
+.ilva-timeline .toolbar a, .ilva-timeline .jumps a { display: inline-flex; align-items: center; min-height: 1.75rem; }
+.ilva-timeline .current { font: 700 .85rem/1.4 ui-monospace, monospace; color: var(--muted); }
+.ilva-timeline .section { padding-block: clamp(2.2rem, 5vw, 4.2rem); }
+.ilva-timeline .references { color: var(--muted); font-size: .83rem; line-height: 1.5; margin-block: .5rem .85rem; }
+.ilva-timeline .reading > p { margin-block-end: .7rem; }
+.ilva-timeline .jumps { margin: .8rem 0 1.25rem; }
+.ilva-timeline .story { position: relative; margin-block-start: 2rem; }
+.ilva-timeline .story::before { content: ""; position: absolute; inset-block: 0; left: 40%; width: 1px; background: var(--line); }
+.ilva-timeline .chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  grid-template-areas: "industry air";
+  align-items: start;
+  padding-block: .25rem 3.4rem;
+}
+.ilva-timeline .period { margin-block-end: .75rem; }
+.ilva-timeline .period time { display: inline-block; color: var(--warm); font: 750 .92rem/1.4 ui-monospace, monospace; }
+.ilva-timeline .chapter::before { content: ""; position: absolute; inset-inline-start: 40%; top: .85rem; width: .68rem; height: .68rem; transform: translateX(-50%); border-radius: 50%; background: var(--white); border: 2px solid var(--muted); }
+.ilva-timeline .chapter[data-active]::before { background: var(--warm); border-color: var(--warm); }
+.ilva-timeline .industry { grid-area: industry; padding-inline-end: clamp(1.15rem, 2.9vw, 2.8rem); }
+.ilva-timeline .industry > .references + p { margin-block-start: 1rem; }
+.ilva-timeline .air { grid-area: air; margin-inline-start: clamp(1.15rem, 2.9vw, 2.8rem); padding: clamp(.85rem, 2vw, 1.35rem); background: var(--white); border: 1px solid var(--line); border-radius: .5rem; min-width: 0; }
+.ilva-timeline .air h4 { color: var(--accent); font-size: .91rem; }
+.ilva-timeline .air-context { margin-block-start: .45rem; font-size: .95rem; }
+.ilva-timeline .chart-note, .ilva-timeline .chart-details { font-size: .84rem; }
+.ilva-timeline .chart-note { color: var(--muted); margin-block: .5rem; }
+.ilva-timeline .chart-details { margin-block-start: .65rem; }
+.ilva-timeline .chart-table { overflow-x: auto; max-width: 100%; }
+.ilva-timeline .chart-table table { min-width: 26rem; font-variant-numeric: tabular-nums; }
+.ilva-timeline .chart-table th, .ilva-timeline .chart-table td { min-width: auto; padding: .35rem .44rem; }
+.ilva-timeline .chart-table td:nth-child(4) { font-weight: inherit; }
+.ilva-timeline .chart-scale { font-size: .82rem; color: var(--muted); font-weight: 675; }
+.ilva-timeline .line-plot { display: block; width: 100%; height: auto; }
+.ilva-timeline .line-plot text { font: 15px ui-sans-serif, system-ui, sans-serif; fill: var(--muted); }
+.ilva-timeline .line-plot .plot-unit { font-weight: 650; }
+.ilva-timeline .line-plot .plot-event-label { fill: var(--warm); font-weight: 700; }
+.ilva-timeline .plot-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.ilva-timeline .plot-event { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.ilva-timeline .plot-event.active-event { stroke: var(--warm); stroke-width: 2.4; }
+.ilva-timeline .plot-line { fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ilva-timeline .plot-dot { fill: currentColor; }
+.ilva-timeline .plot-low { fill: var(--white); stroke: currentColor; stroke-width: 1.7; }
+.ilva-timeline .current-series { color: var(--accent); }
+.ilva-timeline .chart-choice { display: grid; grid-template-columns: 1fr; gap: .25rem; font-size: .86rem; font-weight: 650; }
+.ilva-timeline .chart-choice select { width: 100%; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: .2rem; font: inherit; padding: .45rem; }
+.ilva-timeline .air-controls { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .65fr) minmax(0, 1.3fr); gap: .55rem .65rem; margin-block: .8rem; }
+.ilva-timeline .season-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .65rem; }
+.ilva-timeline .season-controls { margin-block: .65rem; }
+.ilva-timeline .air-controls[hidden], .ilva-timeline .season-controls[hidden] { display: none; }
+.ilva-timeline .event-figure { margin: .6rem 0 0; }
+.ilva-timeline .event-figure .line-plot { margin-block-start: .35rem; }
+.ilva-timeline .month-0 { --month-color: var(--accent); }
+.ilva-timeline .month-1 { --month-color: var(--warm); }
+.ilva-timeline .month-2 { --month-color: var(--historical); }
+.ilva-timeline .compare-legend { display: flex; gap: .85rem; padding: 0; margin: .55rem 0 .2rem; list-style: none; font-size: .84rem; }
+.ilva-timeline .compare-legend li { display: flex; gap: .32rem; align-items: center; }
+.ilva-timeline .compare-legend li::before { content: ""; width: .68rem; height: .68rem; background: var(--month-color); border-radius: .12rem; }
+.ilva-timeline .compare-unit { color: var(--muted); font-size: .75rem; margin-block: .16rem .52rem; }
+.ilva-timeline .compare-plot { --bar-height: 8rem; display: grid; grid-template-columns: 2.35rem minmax(0, 1fr); margin-block-end: .5rem; }
+.ilva-timeline .compare-axis { height: var(--bar-height); position: relative; font-size: .75rem; color: var(--muted); }
+.ilva-timeline .compare-axis span { position: absolute; right: .45rem; transform: translateY(50%); }
+.ilva-timeline .compare-groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; }
+.ilva-timeline .compare-year { text-align: center; font-size: .82rem; }
+.ilva-timeline .compare-columns { height: var(--bar-height); display: flex; gap: .2rem; justify-content: center; align-items: end; border-bottom: 1px solid var(--line); }
+.ilva-timeline .compare-bar, .ilva-timeline .compare-missing { flex: 0 1 .95rem; min-width: 0; }
+.ilva-timeline .compare-bar { background: var(--month-color); border-radius: .13rem .13rem 0 0; }
+.ilva-timeline .compare-bar.partial { background: transparent; border: 1px dashed var(--month-color); }
+.ilva-timeline .compare-missing { color: var(--muted); font-size: .72rem; }
+.ilva-timeline .compare-year > span { display: inline-block; margin-block-start: .35rem; }
+.ilva-timeline .compare-active { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.ilva-timeline [data-chart-table] small { display: block; color: var(--muted); font-size: .74rem; }
+.ilva-timeline summary { cursor: pointer; color: var(--accent); }
+.ilva-timeline .milestones { margin-block-start: .65rem; font-size: .9rem; }
+.ilva-timeline .milestones ul { margin-block: .4rem 0; padding-inline-start: 1.3rem; }
+.ilva-timeline .milestones li + li { margin-block-start: .2rem; }
+.ilva-timeline .archive { border-block: 1px solid var(--line); }
+.ilva-timeline .archive-year { margin-block: 1.7rem; }
+.ilva-timeline .month { border-block-start: 1px solid var(--line); }
+.ilva-timeline .month:last-child { border-block-end: 1px solid var(--line); }
+.ilva-timeline .month summary { padding: .6rem .45rem; }
+.ilva-timeline .month summary small { margin-inline-start: .5rem; color: var(--muted); }
+.ilva-timeline .month summary span { font-weight: 675; }
+.ilva-timeline .month-body { padding: .2rem .45rem .85rem; }
+.ilva-timeline .event { background: var(--white); border: 1px solid var(--line); border-radius: .35rem; padding: .75rem 1rem; margin-block: .65rem; }
+.ilva-timeline .event:target { border-color: var(--accent); }
+.ilva-timeline .event h4 { font-size: 1.15rem; margin-block: .18rem .3rem; }
+.ilva-timeline .metadata { color: var(--muted); font-size: .85rem; }
+.ilva-timeline .event > p + p { margin-block-start: .4rem; }
+.ilva-timeline .event > p:last-child { margin-block-end: .1rem; }
+.ilva-timeline .data-table { overflow-x: auto; }
+.ilva-timeline table { border-collapse: collapse; width: 100%; min-width: 56rem; text-align: start; font-size: .91rem; }
+.ilva-timeline caption { text-align: start; padding-block-end: .5rem; color: var(--muted); }
+.ilva-timeline th, .ilva-timeline td { padding: .55rem .65rem; border-block-end: 1px solid var(--line); vertical-align: top; }
+.ilva-timeline th { text-align: start; color: var(--accent); }
+.ilva-timeline td:nth-child(4) { font-weight: 700; min-width: 8.5rem; }
+.ilva-timeline td > .references { margin-block-end: 0; }
+.ilva-timeline .catalog { margin-block-start: 1.6rem; }
+.ilva-timeline .catalog ol { padding-inline-start: 1.4rem; }
+.ilva-timeline .catalog li { margin-block: .55rem; }
+.ilva-timeline .catalog span { display: block; font-size: .85rem; color: var(--muted); }
+.ilva-timeline .findings { border-block-start: 1px solid var(--line); }
+@media (max-width: 48rem) {
+  .ilva-timeline { --nav-offset: 1.25rem; }
+  .ilva-timeline .wrap { width: calc(100% - 2rem); }
+  .ilva-timeline .toolbar { position: relative; }
+  .ilva-timeline .story::before { left: .25rem; }
+  .ilva-timeline .chapter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "industry" "air"; padding-inline-start: 1.1rem; padding-block-end: 2.2rem; }
+  .ilva-timeline .chapter::before { inset-inline-start: .25rem; }
+  .ilva-timeline .industry { padding-inline-end: 0; }
+  .ilva-timeline .air { margin: .9rem 0 0; }
+  .ilva-timeline .air-controls { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .ilva-timeline .air-controls > label:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 22rem) {
+  .ilva-timeline .jumps, .ilva-timeline .toolbar nav { gap: .15rem .65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ilva-timeline *, .ilva-timeline *::before, .ilva-timeline *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}

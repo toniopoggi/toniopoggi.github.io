@@ -12,8 +12,12 @@ description: Search and browse every article and main page on Antonio Poggi’s 
 {% assign directory_ai_business_articles = site.articles | where: 'cluster', 'ai-business' | sort: 'article_order' %}
 {% assign directory_italian_articles = site.articles | where: 'cluster', 'citizen-it' | sort: 'article_order' %}
 {% assign directory_personal_articles = site.articles | where: 'cluster', 'personal-projects' | sort: 'article_order' %}
+{% assign directory_citizen_stories = site.pages | where: 'directory_group', 'citizen' | sort: 'directory_order' %}
+{% assign directory_italian_stories = site.pages | where: 'directory_group', 'italian' | sort: 'directory_order' %}
+{% assign directory_citizen_count = directory_citizen_articles.size | plus: directory_citizen_stories.size %}
+{% assign directory_italian_count = directory_italian_articles.size | plus: directory_italian_stories.size %}
 {% assign directory_guide_count = 9 %}
-{% assign directory_total = site.articles.size | plus: directory_guide_count %}
+{% assign directory_total = site.articles.size | plus: directory_citizen_stories.size | plus: directory_italian_stories.size | plus: directory_guide_count %}
 <header class="page-intro">
   <div class="shell page-intro-grid">
     <div>
@@ -47,10 +51,10 @@ description: Search and browse every article and main page on Antonio Poggi’s 
             <button type="button" data-directory-filter="all" aria-pressed="true">All <span>{{ directory_total }}</span></button>
             <button type="button" data-directory-filter="ai" aria-pressed="false">AI analytics <span>{{ directory_ai_articles.size }}</span></button>
             <button type="button" data-directory-filter="products" aria-pressed="false">Data products <span>{{ directory_product_articles.size }}</span></button>
-            <button type="button" data-directory-filter="citizen" aria-pressed="false">Citizen science <span>{{ directory_citizen_articles.size }}</span></button>
+            <button type="button" data-directory-filter="citizen" aria-pressed="false">Citizen science <span>{{ directory_citizen_count }}</span></button>
             <button type="button" data-directory-filter="ai-business" aria-pressed="false">AI and business <span>{{ directory_ai_business_articles.size }}</span></button>
             <button type="button" data-directory-filter="personal-projects" aria-pressed="false">Personal projects <span>{{ directory_personal_articles.size }}</span></button>
-            <button type="button" data-directory-filter="italian" aria-pressed="false">In Italian <span>{{ directory_italian_articles.size }}</span></button>
+            <button type="button" data-directory-filter="italian" aria-pressed="false">In Italian <span>{{ directory_italian_count }}</span></button>
             <button type="button" data-directory-filter="guides" aria-pressed="false">Site guides <span>{{ directory_guide_count }}</span></button>
           </div>
           <p class="directory-status" aria-live="polite" data-directory-status>Showing all {{ directory_total }} entries.</p>
@@ -113,10 +117,13 @@ description: Search and browse every article and main page on Antonio Poggi’s 
   <section class="section directory-group" data-directory-section aria-labelledby="directory-citizen-title">
     <div class="shell">
       <div class="directory-group-heading">
-        <p class="eyebrow">Series 03 · {{ directory_citizen_articles.size }} articles</p>
+        <p class="eyebrow">Series 03 · {{ directory_citizen_count }} articles</p>
         <h2 id="directory-citizen-title">Citizen science and public evidence</h2>
       </div>
       <ol class="directory-list">
+        {% for story in directory_citizen_stories %}
+          {% include directory-story.html story=story %}
+        {% endfor %}
         {% for article in directory_citizen_articles %}
           {% capture article_search %}{{ article.title }} {{ article.description }} {{ article.tags | join: ' ' }} {{ article.series }}{% endcapture %}
           <li data-directory-item data-directory-filter="citizen" data-search="{{ article_search | downcase | strip_newlines | escape }}">
@@ -188,10 +195,13 @@ description: Search and browse every article and main page on Antonio Poggi’s 
   <section class="section directory-group" data-directory-section aria-labelledby="directory-italian-title">
     <div class="shell">
       <div class="directory-group-heading">
-        <p class="eyebrow">In Italian · {{ directory_italian_articles.size }} article</p>
+        <p class="eyebrow">In Italian · {{ directory_italian_count }} {% if directory_italian_count == 1 %}article{% else %}articles{% endif %}</p>
         <h2 id="directory-italian-title">Italian writing</h2>
       </div>
       <ol class="directory-list">
+        {% for story in directory_italian_stories %}
+          {% include directory-story.html story=story %}
+        {% endfor %}
         {% for article in directory_italian_articles %}
           {% capture article_search %}italian italiano {{ article.title }} {{ article.description }} {{ article.tags | join: ' ' }} {{ article.series }}{% endcapture %}
           <li data-directory-item data-directory-filter="italian" data-search="{{ article_search | downcase | strip_newlines | escape }}">

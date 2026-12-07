@@ -196,19 +196,22 @@
             "inLanguage": {{ page.lang | default: site.lang | default: 'en' | jsonify }}
           }
           {% if page.section == 'directory' %},
+          {% assign directory_ai_articles = site.articles | where: 'cluster', 'ai' | sort: 'article_order' %}
+          {% assign directory_product_articles = site.articles | where: 'cluster', 'products' | sort: 'article_order' %}
+          {% assign directory_citizen_articles = site.articles | where: 'cluster', 'citizen' | sort: 'article_order' %}
+          {% assign directory_ai_business_articles = site.articles | where: 'cluster', 'ai-business' | sort: 'article_order' %}
+          {% assign directory_personal_articles = site.articles | where: 'cluster', 'personal-projects' | sort: 'article_order' %}
+          {% assign directory_italian_articles = site.articles | where: 'cluster', 'citizen-it' | sort: 'article_order' %}
+          {% assign directory_citizen_stories = site.pages | where: 'directory_group', 'citizen' | sort: 'directory_order' %}
+          {% assign directory_italian_stories = site.pages | where: 'directory_group', 'italian' | sort: 'directory_order' %}
+          {% assign directory_articles = directory_ai_articles | concat: directory_product_articles | concat: directory_citizen_stories | concat: directory_citizen_articles | concat: directory_ai_business_articles | concat: directory_personal_articles | concat: directory_italian_stories | concat: directory_italian_articles %}
           {
             "@type": "ItemList",
             "@id": {{ page.url | append: '#articles' | absolute_url | jsonify }},
             "name": "Antonio Poggi article directory",
-            "numberOfItems": {{ site.articles.size }},
+            "numberOfItems": {{ directory_articles.size }},
             "itemListOrder": "https://schema.org/ItemListOrderAscending",
             "itemListElement": [
-              {% assign directory_ai_articles = site.articles | where: 'cluster', 'ai' | sort: 'article_order' %}
-              {% assign directory_product_articles = site.articles | where: 'cluster', 'products' | sort: 'article_order' %}
-              {% assign directory_citizen_articles = site.articles | where: 'cluster', 'citizen' | sort: 'article_order' %}
-              {% assign directory_ai_business_articles = site.articles | where: 'cluster', 'ai-business' | sort: 'article_order' %}
-              {% assign directory_italian_articles = site.articles | where: 'cluster', 'citizen-it' | sort: 'article_order' %}
-              {% assign directory_articles = directory_ai_articles | concat: directory_product_articles | concat: directory_citizen_articles | concat: directory_ai_business_articles | concat: directory_italian_articles %}
               {% for article in directory_articles %}
               {
                 "@type": "ListItem",
@@ -226,9 +229,14 @@
     </script>
 
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
-    {% if page.timeline %}
+    {% if page.alternate_url and page.alternate_lang %}
     <link rel="alternate" hreflang="{{ page.lang }}" href="{{ page.url | absolute_url }}">
     <link rel="alternate" hreflang="{{ page.alternate_lang }}" href="{{ page.alternate_url | absolute_url }}">
+    {% endif %}
+    {% if page.stylesheet %}
+    <link rel="stylesheet" href="{{ page.stylesheet | relative_url }}">
+    {% endif %}
+    {% if page.timeline %}
     <link rel="stylesheet" href="{{ '/assets/css/air-quality-timeline.css' | relative_url }}">
     <script src="{{ '/assets/js/air-quality-timeline.js' | relative_url }}" defer></script>
     {% endif %}

@@ -8,6 +8,9 @@ section: air-quality
 timeline: true
 lang: it
 locale: it_IT
+directory_group: italian
+directory_order: 2
+directory_keywords: Taranto post pubblici timeline X Twitter benzene PM10 polveri qualità dell’aria
 description: "Segnalazioni, grafici e post pubblici sul lavoro di Antonio Poggi per rendere accessibili i dati sulla qualità dell’aria a Taranto, dal 2018 al 2026."
 image: /assets/images/benzene-ilva-taranto.png
 image_alt: "Trend del benzene in Omniscope e mappa delle centraline intorno all’area industriale ILVA e al quartiere Tamburi di Taranto"
