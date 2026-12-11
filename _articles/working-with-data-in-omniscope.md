@@ -1,5 +1,7 @@
 ---
-title: "Working with data in Omniscope now that agents can use it too"
+title: "Working with data and agents in Omniscope"
+permalink: /writing/working-with-data-and-agents-in-omniscope/
+feed_id: /writing/working-with-data-in-omniscope/
 subtitle: "One person, a few agents and the whole data job"
 date: 2026-12-11 00:01:00 +0000
 eyebrow: "Omniscope · Data work"

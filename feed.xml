@@ -16,7 +16,7 @@ layout: null
     <link href="{{ article.url | absolute_url }}"/>
     <published>{{ article.date | date_to_xmlschema }}</published>
     <updated>{{ article.last_modified_at | default: article.date | date_to_xmlschema }}</updated>
-    <id>{{ article.url | absolute_url }}</id>
+    <id>{{ article.feed_id | default: article.url | absolute_url }}</id>
     <summary>{{ article.description | xml_escape }}</summary>
   </entry>
   {% endfor %}
