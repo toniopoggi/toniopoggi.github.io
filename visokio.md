@@ -2,7 +2,7 @@
 title: Visokio
 permalink: /visokio/
 section: visokio
-description: Antonio Poggi’s work at Visokio and the evolution of Omniscope from integrated visual analytics to a complete platform for data, applications, automation and verifiable AI.
+description: My work at Visokio and how Omniscope grew from visual analytics into a platform for data apps, automation and verifiable AI.
 ---
 <header class="page-intro">
   <div class="shell page-intro-grid">

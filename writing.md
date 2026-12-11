@@ -2,7 +2,7 @@
 title: Writing
 permalink: /writing/
 section: writing
-description: Articles by Antonio Poggi on AI analytics, company building, data products, Omniscope, air-quality monitoring and personal software projects.
+description: Articles on AI analytics, building a company, data products, Omniscope, air-quality monitoring and personal software projects.
 ---
 {% assign ai_articles = site.articles | where: 'cluster', 'ai' | sort: 'article_order' %}
 {% assign product_articles = site.articles | where: 'cluster', 'products' | sort: 'article_order' %}

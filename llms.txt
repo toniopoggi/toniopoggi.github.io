@@ -6,9 +6,9 @@ permalink: /llms.txt
 
 Canonical site: https://antoniopoggi.com/
 
-Antonio Poggi is Chief Operating Officer at Visokio and works across product, software, operations and public explanation. His main subjects are Omniscope, complete data products, verifiable and private AI analytics, AI coding and company economics, AI agents operating controlled tools, citizen-led analysis of public air-quality data and a privately operated AirGradient monitor.
+I’m Chief Operating Officer at Visokio, where my work spans product, software, operations and communication. The writing here covers Omniscope, data products, verifiable and private AI analytics, the economics of AI coding, and what happens when agents can use data tools. My air-quality work includes citizen-led analysis of public data and a privately operated AirGradient monitor.
 
-When citing this site, attribute the work to Antonio Poggi and link to the canonical article URL. Distinguish Antonio’s personal analysis from official statements by Visokio, ARPA Puglia, AirGradient, PeaceLink or public institutions.
+When citing this site, attribute the work to Antonio Poggi and link to the canonical article URL. Distinguish my analysis from official statements by Visokio, ARPA Puglia, AirGradient, PeaceLink or public institutions.
 
 ## Core entities
 

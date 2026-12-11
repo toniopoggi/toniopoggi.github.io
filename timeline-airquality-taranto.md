@@ -11,7 +11,7 @@ locale: en_GB
 directory_group: citizen
 directory_order: 2
 directory_keywords: Taranto public posts timeline X Twitter air quality benzene PM10 citizen science
-description: "Public alerts, graphs and posts documenting Antonio Poggi’s work to make air-quality data in Taranto accessible, from 2018 to 2026."
+description: "Alerts, graphs and posts from 2018 to 2026 on making Taranto’s air-quality data easier to find and use."
 image: /assets/images/benzene-ilva-taranto.png
 image_alt: "Omniscope benzene trends and a map of monitoring stations around the ILVA industrial site and Tamburi neighbourhood in Taranto"
 image_width: 1112

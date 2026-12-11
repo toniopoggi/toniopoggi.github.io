@@ -4,7 +4,7 @@ permalink: /directory/
 section: directory
 body_class: directory-page
 schema_type: CollectionPage
-description: Search and browse every article and main page on Antonio Poggi’s site, covering Omniscope, AI analytics, data products, air quality and personal projects.
+description: Find articles and guides on Omniscope, AI analytics, data products, air quality and personal projects.
 ---
 {% assign directory_ai_articles = site.articles | where: 'cluster', 'ai' | sort: 'article_order' %}
 {% assign directory_product_articles = site.articles | where: 'cluster', 'products' | sort: 'article_order' %}

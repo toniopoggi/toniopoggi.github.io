@@ -2,7 +2,7 @@
 title: Air Quality
 permalink: /air-quality/
 section: air-quality
-description: Antonio Poggi’s air-quality citizen-science work, from public monitoring dashboards and benzene alerts in Taranto to an open sensor connected directly to Omniscope.
+description: Public air-quality dashboards and benzene alerts in Taranto, plus an open sensor that sends measurements straight to Omniscope.
 image: /assets/images/x-2025-benzene-peak-42-54.jpg
 ---
 <header class="page-intro">

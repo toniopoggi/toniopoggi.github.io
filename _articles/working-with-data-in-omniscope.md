@@ -8,7 +8,7 @@ cluster: ai
 cluster_label: "Verifiable and private AI analytics"
 article_order: 6
 read_time: "4 min"
-description: "Antonio Poggi takes the Portugal cost-of-living story from raw sources to publication with Mini, Claude, Codex and an Omniscope workflow readers can inspect."
+description: "Mini helps me build a story about the cost of living in Portugal. Claude and Codex check the work, and you can open the Omniscope workflow."
 tags:
   - Omniscope
   - data analytics
