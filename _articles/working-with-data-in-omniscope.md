@@ -9,6 +9,11 @@ cluster_label: "Verifiable and private AI analytics"
 article_order: 6
 read_time: "4 min"
 description: "From the first idea to a map of rents and wages in Portugal, here’s how I work with Muse, Claude and Codex in Omniscope. You can check the numbers too."
+social_image: /assets/images/working-with-data-social.jpg
+social_image_alt: "Working with data in Omniscope, alongside a tile map of median rents per square metre on new leases in Portugal in 2024."
+social_image_width: 1200
+social_image_height: 630
+social_image_type: image/jpeg
 tags:
   - Omniscope
   - data analytics
