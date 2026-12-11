@@ -1,0 +1,23 @@
+{% assign latest_articles = site.articles | sort: 'date' | reverse %}
+<section class="section" id="latest-writing" aria-labelledby="latest-writing-heading">
+  <div class="shell">
+    <div class="section-heading">
+      <h2 id="latest-writing-heading">Latest writing</h2>
+    </div>
+    <div class="article-list">
+      {% for article in latest_articles limit: 3 %}
+        <a class="article-row" href="{{ article.url | relative_url }}"{% if article.lang and article.lang != 'en' %} lang="{{ article.lang }}" hreflang="{{ article.lang }}"{% endif %}>
+          <time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: '%-d %b %Y' }}</time>
+          <h3>{{ article.title }}</h3>
+          <p>{{ article.description | escape }}</p>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      {% endfor %}
+    </div>
+    {% if include.show_archive_link %}
+      <div class="button-row">
+        <a class="button" href="{{ '/writing/#by-subject' | relative_url }}">Browse writing by subject</a>
+      </div>
+    {% endif %}
+  </div>
+</section>

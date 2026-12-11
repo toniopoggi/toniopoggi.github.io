@@ -21,6 +21,8 @@ body_class: home
   </div>
 </section>
 
+{% include latest-writing.html show_archive_link=true %}
+
 <section class="section">
   <div class="shell">
     <div class="section-heading">
@@ -60,62 +62,6 @@ body_class: home
       <img src="{{ '/assets/images/x-2025-benzene-peak-42-54.jpg' | relative_url }}" alt="Omniscope analysis showing hourly benzene peaks at Via Machiavelli in Taranto" width="1920" height="1080" loading="lazy">
       <figcaption>Public Omniscope analysis behind an automated benzene alert, July 2025. Two hourly measurements exceeded 40 µg/m³.</figcaption>
     </figure>
-  </div>
-</section>
-
-<section class="section">
-  <div class="shell">
-    <div class="section-heading">
-      <p class="eyebrow">Writing</p>
-      <h2>{{ site.articles.size }} articles based on things I have built, tested and learned.</h2>
-    </div>
-    <div class="article-list">
-      {% assign ai_articles = site.articles | where: 'cluster', 'ai' | sort: 'article_order' %}
-      {% assign product_articles = site.articles | where: 'cluster', 'products' | sort: 'article_order' %}
-      {% assign citizen_articles = site.articles | where: 'cluster', 'citizen' | sort: 'article_order' %}
-      {% assign ai_business_articles = site.articles | where: 'cluster', 'ai-business' | sort: 'article_order' %}
-      {% assign personal_articles = site.articles | where: 'cluster', 'personal-projects' | sort: 'article_order' %}
-      {% assign article = ai_articles | first %}
-      <a class="article-row" href="{{ article.url | relative_url }}">
-        <span class="article-index">01</span>
-        <h3>{{ article.title }}</h3>
-        <p>{{ article.description }}</p>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      {% assign article = product_articles | first %}
-      <a class="article-row" href="{{ article.url | relative_url }}">
-        <span class="article-index">02</span>
-        <h3>{{ article.title }}</h3>
-        <p>{{ article.description }}</p>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      {% assign article = citizen_articles | first %}
-        <a class="article-row" href="{{ article.url | relative_url }}">
-          <span class="article-index">03</span>
-          <h3>{{ article.title }}</h3>
-          <p>{{ article.description }}</p>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      {% assign article = ai_business_articles | first %}
-      <a class="article-row" href="{{ article.url | relative_url }}">
-        <span class="article-index">04</span>
-        <h3>{{ article.title }}</h3>
-        <p>{{ article.description }}</p>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      {% assign article = personal_articles | first %}
-      {% if article %}
-      <a class="article-row" href="{{ article.url | relative_url }}">
-        <span class="article-index">05</span>
-        <h3>{{ article.title }}</h3>
-        <p>{{ article.description }}</p>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-      {% endif %}
-    </div>
-    <div class="button-row">
-      <a class="button" href="{{ '/writing/' | relative_url }}">All writing</a>
-    </div>
   </div>
 </section>
 

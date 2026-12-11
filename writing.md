@@ -26,7 +26,9 @@ description: Articles on AI analytics, building a company, data products, Omnisc
   </div>
 </header>
 
-<section class="section">
+{% include latest-writing.html %}
+
+<section class="section article-cluster" id="by-subject">
   <div class="shell">
     <div class="section-heading">
       <p class="eyebrow">The publication</p>
