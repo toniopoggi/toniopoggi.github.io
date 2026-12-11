@@ -8,7 +8,7 @@ cluster: ai
 cluster_label: "Verifiable and private AI analytics"
 article_order: 6
 read_time: "4 min"
-description: "From the first idea to a map of rents and wages in Portugal, here’s how I work with Mini, Claude and Codex in Omniscope. You can check the numbers too."
+description: "From the first idea to a map of rents and wages in Portugal, here’s how I work with Muse, Claude and Codex in Omniscope. You can check the numbers too."
 tags:
   - Omniscope
   - data analytics
